@@ -1,0 +1,37 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Schema a stella EasyFix</title>
+<style>
+body{margin:0;background:#fff;font-family:Arial,Helvetica,sans-serif;color:#0b0b0b}
+#c{position:relative;width:1600px;height:1000px}
+.t{position:absolute;border:2px solid #2a78d6;border-radius:8px;background:#fff;font-size:17px;width:340px;overflow:hidden}
+.t h3{margin:0;padding:9px 12px;background:#2a78d6;color:#fff;font-size:19px}
+.t.f{border-color:#eb6834;width:420px}.t.f h3{background:#eb6834}
+.t.z{border-color:#1baf7a}.t.z h3{background:#1baf7a}
+.t ul{list-style:none;margin:0;padding:8px 12px}.t li{padding:2px 0;white-space:nowrap}
+.pk{font-weight:bold}.fk{color:#1d5fae}.m{color:#a8431a}.s{color:#52514e;font-size:14px;margin-top:6px;border-top:1px solid #e6e5e1;padding-top:6px!important}
+svg{position:absolute;left:0;top:0}
+.lab{font-size:20px;font-weight:bold;fill:#52514e}
+.leg{position:absolute;left:24px;bottom:14px;font-size:15px;color:#52514e}
+</style></head><body><div id="c">
+<svg width="1600" height="1000">
+ <g stroke="#52514e" stroke-width="2.5" fill="none">
+  <line x1="370" y1="150" x2="590" y2="330"/><line x1="370" y1="700" x2="590" y2="500"/>
+  <line x1="1230" y1="150" x2="1010" y2="330"/><line x1="1230" y1="700" x2="1010" y2="500"/>
+  <line x1="800" y1="528" x2="800" y2="820"/>
+ </g>
+ <g class="lab"><text x="392" y="150">1</text><text x="560" y="300">N</text><text x="400" y="655">1</text><text x="555" y="500">N</text>
+ <text x="1196" y="150">1</text><text x="1025" y="300">N</text><text x="1186" y="655">1</text><text x="1035" y="500">N</text>
+ <text x="812" y="565">N</text><text x="812" y="810">1</text></g>
+</svg>
+<div class="t" style="left:30px;top:20px"><h3>dim_tempo</h3><ul><li class="pk">PK data_sk (AAAAMMGG)</li><li>data · giorno · mese · nome_mese</li><li>trimestre · anno · anno_mese</li><li>giorno_settimana · nome_giorno</li><li>is_weekend</li></ul></div>
+<div class="t" style="left:30px;top:600px"><h3>dim_cliente</h3><ul><li class="pk">PK cliente_sk</li><li>cliente_id (codice anonimo, UNIQUE)</li><li>zona_residenza · data_iscrizione</li><li>tipo_cliente · canale_iscrizione</li></ul></div>
+<div class="t" style="left:1230px;top:20px"><h3>dim_fornitore</h3><ul><li class="pk">PK fornitore_sk</li><li>fornitore_id (UNIQUE)</li><li>nome (fittizio)</li><li>categoria_servizio · zona</li><li>tipo_partner</li><li class="s">riga −1 = "Non assegnato"</li></ul></div>
+<div class="t" style="left:1230px;top:600px"><h3>dim_operatore</h3><ul><li class="pk">PK operatore_sk</li><li>operatore_id (codice anonimo, UNIQUE)</li><li>tipo_attivita · livello_esperienza</li><li>data_ingresso · zona</li><li class="s">riga −1 = "Non assegnato"</li></ul></div>
+<div class="t z" style="left:630px;top:820px;width:340px"><h3>dim_zona</h3><ul><li class="pk">PK zona_sk</li><li>zona_id (UNIQUE) · nome_zona</li><li>citta · fascia</li></ul></div>
+<div class="t f" style="left:590px;top:150px"><h3>fact_richieste</h3><ul>
+<li class="pk">PK richiesta_sk</li><li>richiesta_id (UNIQUE, dim. degenere)</li>
+<li class="fk">FK data_sk → dim_tempo</li><li class="fk">FK cliente_sk → dim_cliente</li><li class="fk">FK fornitore_sk → dim_fornitore</li><li class="fk">FK operatore_sk → dim_operatore</li><li class="fk">FK zona_sk → dim_zona</li>
+<li>ora_richiesta</li><li>categoria_servizio · stato</li>
+<li class="m">importo_eur</li><li class="m">tempo_erogazione_ore</li><li class="m">flag_completata</li>
+<li class="s">Granularità: una riga per richiesta</li></ul></div>
+<div class="leg"><b>PK</b> chiave primaria (surrogata) · <span style="color:#1d5fae">FK chiave esterna</span> · <span style="color:#a8431a">misure</span> · in verde la dimensione aggiunta a quelle della traccia · 1:N dimensione → fatti</div>
+</div></body></html>
